@@ -36,6 +36,9 @@ function render() {
   overlay.classList.add('hidden');
 
   const m = media[index % media.length];
+  // Met à jour le bouton « Enregistrer » pour le média affiché
+  const dl = document.getElementById('dlBtn');
+  if (dl) dl.href = Cloudinary.downloadUrl(m);
   const old = currentSlide;
   if (old) { old.classList.remove('active'); setTimeout(() => old.remove(), 1300); }
 

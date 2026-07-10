@@ -21,8 +21,8 @@
     .overlay-msg .small { opacity: 0.6; margin-top: 8px; }
     .controls { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; opacity: 0; transition: opacity 0.3s ease; }
     body:hover .controls { opacity: 1; }
-    .controls button { background: rgba(255,255,255,0.14); color: #fff; border: none; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; }
-    .controls button:hover { background: rgba(255,255,255,0.28); }
+    .controls button, .controls a { background: rgba(255,255,255,0.14); color: #fff; border: none; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .controls button:hover, .controls a:hover { background: rgba(255,255,255,0.28); }
     .hint { position: fixed; top: 20px; left: 24px; color: rgba(255,255,255,0.4); font-size: 0.85rem; z-index: 10; }
   </style>
 </head>
@@ -40,6 +40,7 @@
     <button id="prevBtn" title="Précédent">‹</button>
     <button id="playBtn" title="Lecture / pause">⏸</button>
     <button id="nextBtn" title="Suivant">›</button>
+    <a id="dlBtn" title="Enregistrer cette photo" download>⬇️</a>
     <button id="fsBtn" title="Plein écran">⛶</button>
   </div>
 
