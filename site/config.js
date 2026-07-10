@@ -13,6 +13,11 @@ window.MARIAGE_CONFIG = {
   // sert à retrouver les photos/vidéos pour la galerie.
   tag: 'mariage',
 
+  // Clé d'accès secrète : le site n'est déverrouillé que si on arrive
+  // avec « ?k=CETTE_CLÉ » dans l'URL (c'est ce que contient le QR code).
+  // Laisser vide ('') pour désactiver la protection.
+  accessKey: 'ay2026-souvenirs',
+
   // Textes affichés sur le site.
   eventName: 'Audrey & Yann',
   eventDate: 'Samedi 11 juillet 2026',
