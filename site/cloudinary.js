@@ -63,6 +63,12 @@ const Cloudinary = {
     return `https://res.cloudinary.com/${CL.cloudName}/${kind}/upload/v${m.version}/${m.publicId}.${m.format}`;
   },
 
+  // URL de téléchargement : force l'enregistrement du fichier (fl_attachment).
+  downloadUrl(m) {
+    const kind = m.type === 'video' ? 'video' : 'image';
+    return `https://res.cloudinary.com/${CL.cloudName}/${kind}/upload/fl_attachment:souvenir-audrey-yann/v${m.version}/${m.publicId}.${m.format}`;
+  },
+
   // URL d'une vignette optimisée (photo : recadrée ; vidéo : image extraite).
   thumb(m, width = 500) {
     const cn = CL.cloudName;

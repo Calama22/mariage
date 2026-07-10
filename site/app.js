@@ -1,11 +1,10 @@
-// Page invité (version en ligne) : envoi vers Cloudinary, galerie, lightbox.
+// Page invité (version en ligne) : envoi vers Cloudinary + galerie en swipe.
 
 const $ = (sel) => document.querySelector(sel);
 const cfg = window.MARIAGE_CONFIG;
 
 let selected = [];      // { file, url, type }
 let mediaList = [];
-let lightboxIndex = -1;
 
 // --- Textes de l'événement ---
 $('#eventName').textContent = cfg.eventName;
@@ -122,79 +121,79 @@ function showNotice(msg, kind) {
 }
 function hideNotice() { $('#notice').className = 'notice'; }
 
-// --- Galerie ---
+// --- Galerie en swipe ---
 async function loadGallery() {
   const state = $('#galleryState');
+  const wrap = $('#swipeWrap');
+  const swipe = $('#swipe');
   if (mediaList.length === 0) state.innerHTML = '<div class="spinner"></div>';
+
+  // Mémorise la position courante pour ne pas la perdre au rafraîchissement.
+  const prevIndex = currentIndex();
+  const prevCount = mediaList.length;
+
   mediaList = await Cloudinary.list();
   state.innerHTML = '';
-  const gallery = $('#gallery');
-  gallery.innerHTML = '';
 
   if (mediaList.length === 0) {
+    wrap.classList.add('hidden');
     state.innerHTML = `<div class="empty"><div class="icon">🕊️</div>
       <p>Aucun souvenir pour l'instant.<br>Soyez le premier à partager une photo !</p></div>`;
-    $('#count').textContent = '';
     return;
   }
 
-  $('#count').textContent =
-    `${mediaList.length} souvenir${mediaList.length > 1 ? 's' : ''} partagé${mediaList.length > 1 ? 's' : ''}`;
-
-  mediaList.forEach((m, i) => {
-    const tile = document.createElement('div');
-    tile.className = 'tile';
-    tile.innerHTML = m.type === 'video'
-      ? `<img src="${Cloudinary.thumb(m)}" loading="lazy" alt="Vidéo" /><span class="play">▶</span>`
-      : `<img src="${Cloudinary.thumb(m)}" loading="lazy" alt="Souvenir" />`;
-    tile.addEventListener('click', () => openLightbox(i));
-    gallery.appendChild(tile);
-  });
-}
-
-// --- Lightbox ---
-function openLightbox(i) {
-  lightboxIndex = i;
-  const m = mediaList[i];
-  $('#lbContent').innerHTML = m.type === 'video'
-    ? `<video src="${Cloudinary.url(m)}" controls autoplay playsinline></video>`
-    : `<img src="${Cloudinary.url(m)}" alt="" />`;
-  $('#lightbox').classList.add('open');
-}
-function closeLightbox() {
-  $('#lightbox').classList.remove('open');
-  $('#lbContent').innerHTML = '';
-  lightboxIndex = -1;
-}
-function step(dir) {
-  if (lightboxIndex < 0 || mediaList.length === 0) return;
+  wrap.classList.remove('hidden');
   const n = mediaList.length;
-  openLightbox((lightboxIndex + dir + n) % n);
+  $('#countBubble').textContent =
+    `💛 ${n} souvenir${n > 1 ? 's' : ''} partagé${n > 1 ? 's' : ''}`;
+
+  swipe.innerHTML = '';
+  mediaList.forEach((m) => {
+    const item = document.createElement('div');
+    item.className = 'swipe-item';
+    const media = m.type === 'video'
+      ? `<div class="swipe-media"><video src="${Cloudinary.url(m)}" controls playsinline preload="metadata"></video></div>`
+      : `<div class="swipe-media"><img src="${Cloudinary.url(m)}" loading="lazy" alt="Souvenir" /></div>`;
+    item.innerHTML = media +
+      `<a class="swipe-dl" href="${Cloudinary.downloadUrl(m)}" download>⬇️ Enregistrer</a>`;
+    swipe.appendChild(item);
+  });
+
+  updatePos();
+  // Conserve la position, ou va à la fin si de nouveaux souvenirs sont arrivés.
+  if (prevCount === 0) goTo(0);
+  else if (n > prevCount) goTo(n - 1); // montre les tout derniers envois
+  else goTo(Math.min(prevIndex, n - 1));
 }
-$('#lbClose').addEventListener('click', closeLightbox);
-$('#lbPrev').addEventListener('click', () => step(-1));
-$('#lbNext').addEventListener('click', () => step(1));
-$('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
 
-// Navigation par glissement (swipe) sur mobile.
-let touchStartX = 0, touchStartY = 0;
-const lb = $('#lightbox');
-lb.addEventListener('touchstart', (e) => {
-  touchStartX = e.changedTouches[0].clientX;
-  touchStartY = e.changedTouches[0].clientY;
-}, { passive: true });
-lb.addEventListener('touchend', (e) => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
-  else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) closeLightbox();
+// Index de la photo actuellement centrée dans le rail
+function currentIndex() {
+  const swipe = $('#swipe');
+  if (!swipe || swipe.children.length === 0) return 0;
+  const w = swipe.clientWidth || 1;
+  return Math.round(swipe.scrollLeft / w);
+}
+function goTo(i) {
+  const swipe = $('#swipe');
+  if (!swipe.children[i]) return;
+  swipe.scrollTo({ left: i * swipe.clientWidth, behavior: 'auto' });
+  updatePos();
+}
+function updatePos() {
+  const n = mediaList.length;
+  if (!n) return;
+  const i = Math.min(currentIndex(), n - 1);
+  $('#swipePos').textContent = `${i + 1} / ${n}`;
+}
+$('#swipe').addEventListener('scroll', () => {
+  clearTimeout(window.__posT);
+  window.__posT = setTimeout(updatePos, 60);
 }, { passive: true });
 
+// Flèches clavier pour naviguer (confort ordinateur)
 document.addEventListener('keydown', (e) => {
-  if (!$('#lightbox').classList.contains('open')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') step(-1);
-  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') goTo(Math.max(0, currentIndex() - 1));
+  if (e.key === 'ArrowRight') goTo(Math.min(mediaList.length - 1, currentIndex() + 1));
 });
 
 // --- Init ---
