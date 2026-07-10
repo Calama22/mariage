@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const config = {
   // Port d'écoute du serveur web.
-  port: Number(process.env.PORT) || 3000,
+  port: Number(process.env.PORT) || 2000,
 
   // URL publique de l'application (utilisée pour générer le QR code).
   // À définir en production, ex : https://mariage.mondomaine.fr

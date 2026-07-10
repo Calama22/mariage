@@ -32,9 +32,9 @@ npm start
 
 Ouvrez ensuite :
 
-- **Page invités** (à partager via QR code) : http://localhost:3000/
-- **Espace admin** : http://localhost:3000/admin
-- **Diaporama** : http://localhost:3000/diaporama
+- **Page invités** (à partager via QR code) : http://localhost:2000/
+- **Espace admin** : http://localhost:2000/admin
+- **Diaporama** : http://localhost:2000/diaporama
 
 > ⚠️ Le mot de passe admin par défaut est `mariage2026`. **Changez-le** via la variable `ADMIN_PASSWORD` avant tout usage réel.
 
@@ -51,7 +51,7 @@ Toutes les options se règlent par variables d'environnement (voir `.env.example
 
 | Variable | Rôle | Défaut |
 |---|---|---|
-| `PORT` | Port d'écoute | `3000` |
+| `PORT` | Port d'écoute | `2000` |
 | `PUBLIC_URL` | URL publique (pour le QR code) | auto-détectée |
 | `ADMIN_PASSWORD` | Mot de passe admin | `mariage2026` |
 | `EVENT_NAME` | Titre affiché | `Notre Mariage` |
