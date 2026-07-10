@@ -1,0 +1,19 @@
+{
+  "name": "mariage-galerie",
+  "version": "1.0.0",
+  "description": "Galerie collaborative de photos et vidéos pour un mariage : les invités envoient leurs souvenirs via un QR code, sans créer de compte.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.0.1",
+    "qrcode": "^1.5.4"
+  }
+}

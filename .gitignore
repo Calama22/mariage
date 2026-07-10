@@ -1,0 +1,13 @@
+# Dépendances
+node_modules/
+
+# Données générées à l'exécution (à ne PAS versionner)
+uploads/
+data/
+
+# Variables d'environnement locales
+.env
+
+# Divers
+*.log
+.DS_Store

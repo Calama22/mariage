@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration — Galerie du mariage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .admin-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin: 30px 0 10px;
+    }
+    .admin-bar h2 { font-family: var(--font-title); font-size: 1.8rem; margin: 0; }
+    .stats { display: flex; gap: 22px; flex-wrap: wrap; margin: 6px 0 22px; color: var(--ink-soft); }
+    .stats b { color: var(--ink); font-size: 1.15rem; }
+    .login-wrap { max-width: 420px; margin: 60px auto; }
+    .admin-grid { columns: 4 200px; column-gap: 14px; }
+    .admin-tile {
+      break-inside: avoid; margin-bottom: 14px; border-radius: 14px; overflow: hidden;
+      background: #fff; border: 1px solid var(--line); position: relative;
+    }
+    .admin-tile.pending { outline: 2px solid var(--rose); }
+    .admin-tile img, .admin-tile video { width: 100%; display: block; }
+    .admin-tile .actions { display: flex; gap: 6px; padding: 8px; }
+    .admin-tile .actions .btn { padding: 7px 12px; font-size: 0.85rem; flex: 1; }
+    .admin-tile .tag {
+      position: absolute; top: 8px; left: 8px; background: var(--rose); color: #fff;
+      font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .admin-tile .cap { padding: 0 8px 6px; font-size: 0.8rem; color: var(--ink-soft); }
+    .qr-modal {
+      position: fixed; inset: 0; background: rgba(20,16,22,0.9); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .qr-modal.open { display: flex; }
+    .qr-card { background: #fff; border-radius: var(--radius); padding: 28px; text-align: center; max-width: 420px; }
+    .qr-card img { width: 280px; height: 280px; margin: 10px auto; }
+    .qr-card h3 { font-family: var(--font-title); font-size: 1.6rem; margin: 0 0 4px; }
+    .qr-card .url { word-break: break-all; color: var(--ink-soft); font-size: 0.85rem; margin: 6px 0 16px; }
+  </style>
+</head>
+<body>
+  <header class="hero" style="padding:36px 20px 10px">
+    <div class="flourish">Espace privé</div>
+    <h1 style="font-size:clamp(2rem,5vw,3rem)">Administration</h1>
+  </header>
+
+  <main class="container">
+    <!-- Connexion -->
+    <section id="loginSection" class="login-wrap">
+      <div class="card">
+        <div class="field">
+          <label for="password">Mot de passe administrateur</label>
+          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="notice" id="loginNotice"></div>
+        <div class="center" style="margin-top:16px">
+          <button class="btn" id="loginBtn">Se connecter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau de bord -->
+    <section id="dashSection" class="hidden">
+      <div class="admin-bar">
+        <h2>Modération des médias</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn secondary" href="/diaporama" target="_blank">▶ Diaporama</a>
+          <button class="btn secondary" id="qrBtn">▦ QR code invités</button>
+          <button class="btn secondary" id="refreshBtn">↻ Actualiser</button>
+          <button class="btn secondary" id="logoutBtn">Déconnexion</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <span><b id="statTotal">0</b> médias</span>
+        <span><b id="statPhotos">0</b> photos</span>
+        <span><b id="statVideos">0</b> vidéos</span>
+        <span id="statPendingWrap" class="hidden"><b id="statPending">0</b> en attente</span>
+      </div>
+
+      <div id="adminState"></div>
+      <div class="admin-grid" id="adminGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modale QR code -->
+  <div class="qr-modal" id="qrModal">
+    <div class="qr-card">
+      <h3>Partagez ce QR code</h3>
+      <p class="url" id="qrUrl"></p>
+      <img id="qrImg" alt="QR code" />
+      <p style="color:var(--ink-soft);font-size:0.85rem">Les invités le scannent pour envoyer leurs photos.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:10px">
+        <a class="btn" id="qrDownload" download="qr-code-mariage.png">Télécharger</a>
+        <button class="btn secondary" id="qrClose">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
