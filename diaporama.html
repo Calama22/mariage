@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diaporama — Galerie du mariage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #10130e; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 1.2s ease; }
+    .slide.active { opacity: 1; }
+    .slide img, .slide video { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 80px rgba(0,0,0,0.6); }
+    .bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(40px) brightness(0.35); opacity: 0; transition: opacity 1.2s ease; z-index: -1; }
+    .bg.active { opacity: 1; }
+    .overlay-msg { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #d8dfce; text-align: center; }
+    .overlay-msg .names { font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: #cdd8bb; }
+    .overlay-msg .small { opacity: 0.6; margin-top: 8px; }
+    .controls { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; opacity: 0; transition: opacity 0.3s ease; }
+    body:hover .controls { opacity: 1; }
+    .controls button { background: rgba(255,255,255,0.14); color: #fff; border: none; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; }
+    .controls button:hover { background: rgba(255,255,255,0.28); }
+    .hint { position: fixed; top: 20px; left: 24px; color: rgba(255,255,255,0.4); font-size: 0.85rem; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="bg" id="bg"></div>
+    <div class="overlay-msg" id="overlay">
+      <div class="names" id="overlayNames">Audrey &amp; Yann</div>
+      <div class="small">Chargement du diaporama…</div>
+    </div>
+  </div>
+
+  <div class="hint">Espace : pause · ← → : naviguer · F : plein écran</div>
+  <div class="controls">
+    <button id="prevBtn" title="Précédent">‹</button>
+    <button id="playBtn" title="Lecture / pause">⏸</button>
+    <button id="nextBtn" title="Suivant">›</button>
+    <button id="fsBtn" title="Plein écran">⛶</button>
+  </div>
+
+  <script>
+// Configuration du site (version en ligne, 100 % statique).
+// Ces valeurs ne sont PAS secrètes : elles peuvent apparaître dans le code
+// public du site sans aucun risque.
+window.MARIAGE_CONFIG = {
+  // Ton identifiant Cloudinary (« Cloud name »).
+  cloudName: 'pm1xenha',
+
+  // Nom du « preset d'envoi non signé » à créer dans Cloudinary
+  // (Settings → Upload → Add upload preset → Signing Mode: Unsigned).
+  uploadPreset: 'mariage_unsigned',
+
+  // Étiquette (tag) appliquée à tous les médias du mariage ;
+  // sert à retrouver les photos/vidéos pour la galerie.
+  tag: 'mariage',
+
+  // Textes affichés sur le site.
+  eventName: 'Audrey & Yann',
+  eventDate: 'Samedi 11 juillet 2026',
+  eventSubtitle: 'Partagez vos plus beaux souvenirs de ce jour',
+};
+
+</script>
+  <script>
+// Petit utilitaire Cloudinary partagé par la galerie, le diaporama et l'upload.
+// Tout se passe côté navigateur : aucun serveur à héberger.
+
+const CL = window.MARIAGE_CONFIG;
+
+const Cloudinary = {
+  // Envoie un fichier (photo ou vidéo) vers Cloudinary via un preset non signé.
+  // onProgress(percent) est appelé pendant le transfert.
+  upload(file, onProgress) {
+    return new Promise((resolve, reject) => {
+      const form = new FormData();
+      form.append('file', file);
+      form.append('upload_preset', CL.uploadPreset);
+      form.append('tags', CL.tag);
+
+      const xhr = new XMLHttpRequest();
+      // resource_type "auto" gère aussi bien les images que les vidéos.
+      xhr.open('POST', `https://api.cloudinary.com/v1_1/${CL.cloudName}/auto/upload`);
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total);
+      };
+      xhr.onload = () => {
+        let data = {};
+        try { data = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+        else reject(new Error(data?.error?.message || "Échec de l'envoi."));
+      };
+      xhr.onerror = () => reject(new Error('Connexion interrompue.'));
+      xhr.send(form);
+    });
+  },
+
+  // Récupère la liste des médias étiquetés, images + vidéos confondues,
+  // triés du plus récent au plus ancien.
+  async list() {
+    const base = `https://res.cloudinary.com/${CL.cloudName}`;
+    const bust = `?_=${Math.floor(Date.now() / 15000)}`; // contourne le cache (~15 s)
+
+    async function fetchType(type) {
+      try {
+        const res = await fetch(`${base}/${type}/list/${CL.tag}.json${bust}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.resources || []).map((r) => ({
+          type: type === 'video' ? 'video' : 'image',
+          publicId: r.public_id,
+          format: r.format,
+          version: r.version,
+          createdAt: r.created_at ? Date.parse(r.created_at) : 0,
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    const [images, videos] = await Promise.all([fetchType('image'), fetchType('video')]);
+    return [...images, ...videos].sort((a, b) => b.createdAt - a.createdAt);
+  },
+
+  // URL d'affichage plein format.
+  url(m) {
+    const kind = m.type === 'video' ? 'video' : 'image';
+    return `https://res.cloudinary.com/${CL.cloudName}/${kind}/upload/v${m.version}/${m.publicId}.${m.format}`;
+  },
+
+  // URL d'une vignette optimisée (photo : recadrée ; vidéo : image extraite).
+  thumb(m, width = 500) {
+    const cn = CL.cloudName;
+    if (m.type === 'video') {
+      // Génère une image (jpg) à partir de la vidéo pour la vignette.
+      return `https://res.cloudinary.com/${cn}/video/upload/c_fill,w_${width},q_auto/v${m.version}/${m.publicId}.jpg`;
+    }
+    return `https://res.cloudinary.com/${cn}/image/upload/c_limit,w_${width},q_auto,f_auto/v${m.version}/${m.publicId}.${m.format}`;
+  },
+};
+
+</script>
+  <script>
+// Diaporama plein écran (version en ligne) — lit les médias depuis Cloudinary.
+
+const IMAGE_DURATION = 6000;      // ms par photo
+const REFRESH_INTERVAL = 30000;   // rafraîchit la liste toutes les 30 s
+
+const stage = document.getElementById('stage');
+const bg = document.getElementById('bg');
+const overlay = document.getElementById('overlay');
+
+document.getElementById('overlayNames').textContent = window.MARIAGE_CONFIG.eventName;
+
+let media = [];
+let index = 0;
+let playing = true;
+let timer = null;
+let currentSlide = null;
+
+async function fetchMedia() {
+  const list = await Cloudinary.list();
+  // Ordre chronologique (ancien -> récent) pour raconter la journée.
+  media = list.slice().reverse();
+}
+
+function showOverlay(text) {
+  overlay.classList.remove('hidden');
+  overlay.querySelector('.small').textContent = text;
+}
+
+function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+function scheduleNext(delay) { clearTimer(); timer = setTimeout(next, delay); }
+function next() { index = (index + 1) % Math.max(media.length, 1); render(); }
+function prev() { index = (index - 1 + Math.max(media.length, 1)) % Math.max(media.length, 1); render(); }
+
+function render() {
+  if (media.length === 0) { showOverlay('En attente des premiers souvenirs…'); return; }
+  overlay.classList.add('hidden');
+
+  const m = media[index % media.length];
+  const old = currentSlide;
+  if (old) { old.classList.remove('active'); setTimeout(() => old.remove(), 1300); }
+
+  const slide = document.createElement('div');
+  slide.className = 'slide';
+  clearTimer();
+
+  if (m.type === 'video') {
+    const v = document.createElement('video');
+    v.src = Cloudinary.url(m);
+    v.autoplay = true; v.muted = true; v.playsInline = true;
+    v.onended = () => { if (playing) next(); };
+    v.onerror = () => scheduleNext(IMAGE_DURATION);
+    slide.appendChild(v);
+    bg.style.backgroundImage = 'none';
+  } else {
+    const img = new Image();
+    img.src = Cloudinary.url(m);
+    slide.appendChild(img);
+    bg.style.backgroundImage = `url("${Cloudinary.thumb(m, 800)}")`;
+    if (playing) scheduleNext(IMAGE_DURATION);
+  }
+
+  stage.appendChild(slide);
+  requestAnimationFrame(() => { slide.classList.add('active'); bg.classList.add('active'); });
+  currentSlide = slide;
+}
+
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('playBtn').textContent = playing ? '⏸' : '▶';
+  if (playing) {
+    const m = media[index % media.length];
+    if (m && m.type === 'image') scheduleNext(IMAGE_DURATION);
+    else { const v = stage.querySelector('video'); if (v) v.play(); }
+  } else {
+    clearTimer();
+    const v = stage.querySelector('video'); if (v) v.pause();
+  }
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+document.getElementById('nextBtn').addEventListener('click', next);
+document.getElementById('prevBtn').addEventListener('click', prev);
+document.getElementById('playBtn').addEventListener('click', togglePlay);
+document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+document.addEventListener('keydown', (e) => {
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowRight') next();
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+});
+
+(async function init() {
+  await fetchMedia();
+  render();
+  setInterval(async () => {
+    const prevLen = media.length;
+    await fetchMedia();
+    if (media.length === 0) showOverlay('En attente des premiers souvenirs…');
+    else if (prevLen === 0) render();
+  }, REFRESH_INTERVAL);
+})();
+
+</script>
+</body>
+</html>

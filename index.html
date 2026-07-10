@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Galerie du mariage</title>
+  <meta name="description" content="Partagez vos photos et vidéos du mariage" />
+  <meta name="theme-color" content="#f4f2ea" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Audrey & Yann" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+/* -------------------------------------------------------------------------
+   Galerie de mariage — feuille de style commune
+   Palette douce et élégante, pensée pour un événement.
+   ------------------------------------------------------------------------- */
+
+:root {
+  --bg: #f4f2ea;            /* papier crème */
+  --bg-card: #fffefa;
+  --ink: #3b4636;           /* vert-anthracite */
+  --ink-soft: #7c8574;
+  --line: #dde3d4;          /* vert sauge très clair */
+  --accent: #7f9370;        /* eucalyptus */
+  --accent-deep: #5b6e4e;
+  --rose: #9aad86;          /* sauge (accents secondaires) */
+  --danger: #b25a45;
+  --shadow: 0 10px 40px rgba(60, 70, 50, 0.09);
+  --radius: 18px;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-title: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;               /* jamais de scroll horizontal sur mobile */
+  -webkit-text-size-adjust: 100%;   /* pas de zoom auto du texte en paysage */
+}
+
+/* Confort tactile : pas de flash gris au tap, cibles réactives */
+button, a, .tile, .dropzone { -webkit-tap-highlight-color: transparent; }
+
+img, video { max-width: 100%; display: block; }
+
+a { color: var(--accent-deep); }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- En-tête ---------- */
+.hero {
+  text-align: center;
+  padding: 60px 20px 42px;
+  background:
+    radial-gradient(1200px 320px at 50% -140px, #eef2e5 0%, transparent 70%),
+    var(--bg);
+}
+.hero .flourish {
+  color: var(--accent-deep);
+  letter-spacing: 5px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 11vw, 6rem);
+  color: var(--accent-deep);
+  margin: 4px 0 2px;
+  line-height: 1;
+}
+.hero .date {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  letter-spacing: 1px;
+  margin: 6px 0 4px;
+}
+/* Petit trait végétal sous la date */
+.hero .rule {
+  width: 90px; height: 1.5px; margin: 14px auto 12px;
+  background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+  position: relative;
+}
+.hero .rule::before {
+  content: '🌿'; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -55%); font-size: 15px;
+  background: var(--bg); padding: 0 8px;
+}
+.hero p.subtitle {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(201, 161, 90, 0.35);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 9px 22px rgba(201, 161, 90, 0.45); }
+.btn:active { transform: translateY(0); }
+.btn.secondary {
+  background: transparent;
+  color: var(--accent-deep);
+  border: 1.5px solid var(--line);
+  box-shadow: none;
+}
+.btn.secondary:hover { border-color: var(--accent); background: #fff; }
+.btn.danger { background: var(--danger); box-shadow: none; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn.ghost { background: rgba(255,255,255,0.12); box-shadow: none; color: #fff; }
+
+/* ---------- Carte / section ---------- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+
+/* ---------- Zone d'upload ---------- */
+.upload-wrap { max-width: 620px; margin: -10px auto 10px; }
+
+.dropzone {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dropzone.drag { border-color: var(--accent); background: #fffdf8; }
+.dropzone .icon { font-size: 2.6rem; }
+.dropzone h3 { font-family: var(--font-title); font-size: 1.6rem; margin: 8px 0 4px; font-weight: 600; }
+.dropzone p { color: var(--ink-soft); margin: 4px 0 0; font-size: 0.95rem; }
+
+.field { margin-top: 16px; text-align: left; }
+.field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+.field input, .field textarea {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+
+/* Aperçus des fichiers sélectionnés */
+.previews { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.preview {
+  position: relative;
+  width: 84px; height: 84px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f2ece6;
+}
+.preview img, .preview video { width: 100%; height: 100%; object-fit: cover; }
+.preview .badge {
+  position: absolute; bottom: 3px; left: 3px;
+  background: rgba(0,0,0,0.6); color: #fff;
+  font-size: 10px; padding: 1px 5px; border-radius: 6px;
+}
+.preview .remove {
+  position: absolute; top: 3px; right: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  border: none; background: rgba(0,0,0,0.6); color: #fff;
+  cursor: pointer; font-size: 12px; line-height: 20px; padding: 0;
+}
+
+.progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 16px; display: none; }
+.progress .bar { height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
+
+.notice { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 0.95rem; display: none; }
+.notice.ok { background: #eef7ee; color: #2f6b39; display: block; }
+.notice.err { background: #fbeee9; color: var(--danger); display: block; }
+
+/* ---------- Galerie (masonry via colonnes) ---------- */
+.gallery-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin: 40px 0 20px;
+}
+.gallery-header h2 { font-family: var(--font-title); font-size: 2rem; font-weight: 600; margin: 0; }
+.gallery-header .count { color: var(--ink-soft); font-size: 0.95rem; }
+
+.masonry { columns: 4 220px; column-gap: 14px; padding-bottom: 60px; }
+.tile {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 16px rgba(80,60,40,0.06);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(80,60,40,0.12); }
+.tile img, .tile video { width: 100%; display: block; }
+.tile .play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 2.4rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+.tile .meta {
+  padding: 8px 12px; font-size: 0.85rem;
+}
+.tile .meta .author { font-weight: 600; }
+.tile .meta .msg { color: var(--ink-soft); }
+
+.empty {
+  text-align: center; padding: 60px 20px; color: var(--ink-soft);
+}
+.empty .icon { font-size: 3rem; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(20, 16, 22, 0.92);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lightbox.open { display: flex; }
+.lightbox .content { max-width: 92vw; max-height: 88vh; text-align: center; }
+.lightbox img, .lightbox video { max-width: 92vw; max-height: 78vh; border-radius: 10px; margin: 0 auto; }
+.lightbox .lb-meta { color: #f3eee8; margin-top: 12px; font-size: 0.95rem; }
+.lightbox .lb-meta .author { font-weight: 600; }
+.lightbox .close, .lightbox .nav {
+  position: absolute; background: rgba(255,255,255,0.12); color: #fff;
+  border: none; cursor: pointer; border-radius: 50%;
+  width: 48px; height: 48px; font-size: 1.4rem;
+}
+.lightbox .close { top: 18px; right: 18px; }
+.lightbox .nav { top: 50%; transform: translateY(-50%); }
+.lightbox .prev { left: 14px; }
+.lightbox .next { right: 14px; }
+
+/* ---------- Pied de page ---------- */
+.footer {
+  text-align: center; padding: 30px 20px 50px;
+  color: var(--ink-soft); font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.footer a { color: var(--ink-soft); }
+
+/* ---------- Utilitaires ---------- */
+.center { text-align: center; }
+.hidden { display: none !important; }
+.spinner {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite; margin: 40px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   MOBILE — l'app est pensée pour être utilisée au téléphone
+   ========================================================================== */
+@media (max-width: 640px) {
+  .container { padding: 0 14px; }
+
+  /* En-tête plus compact, sans déborder */
+  .hero { padding: 40px 16px 28px; }
+  .hero h1 { font-size: clamp(3rem, 18vw, 4.6rem); }
+  .hero .flourish { font-size: 11px; letter-spacing: 4px; }
+  .hero p.subtitle { font-size: 1rem; }
+
+  /* Carte d'envoi collée aux bords, plus aérée au doigt */
+  .upload-wrap { margin: 0 auto 8px; }
+  .card { padding: 18px 16px; border-radius: 16px; }
+  .dropzone { padding: 34px 16px; }
+  .dropzone .icon { font-size: 3rem; }
+  .dropzone h3 { font-size: 1.45rem; }
+
+  /* Bouton d'envoi pleine largeur = grande cible tactile */
+  #sendBtn { width: 100%; padding: 16px; font-size: 1.05rem; }
+
+  /* Aperçus un peu plus grands pour un doigt */
+  .preview { width: 76px; height: 76px; }
+  .preview .remove { width: 26px; height: 26px; font-size: 14px; line-height: 26px; }
+
+  /* Galerie en 2 colonnes bien lisibles */
+  .masonry { columns: 2 auto; column-gap: 10px; }
+  .tile { margin-bottom: 10px; border-radius: 12px; }
+  .tile .play { font-size: 2rem; }
+  .gallery-header { margin: 30px 0 16px; }
+  .gallery-header h2 { font-size: 1.7rem; }
+
+  /* Visionneuse plein écran, commandes larges et faciles à viser */
+  .lightbox { padding: 0; }
+  .lightbox .content { max-width: 100vw; max-height: 100vh; }
+  .lightbox img, .lightbox video { max-width: 100vw; max-height: 82vh; border-radius: 0; }
+  .lightbox .close { top: 12px; right: 12px; width: 46px; height: 46px; }
+  /* Sur mobile on navigue au doigt (swipe) → flèches masquées pour ne pas gêner */
+  .lightbox .nav { display: none; }
+  .lightbox .lb-meta { padding: 0 16px 16px; }
+
+  .footer { padding: 26px 16px 40px; }
+}
+
+/* Très petits écrans : garder une seule respiration */
+@media (max-width: 360px) {
+  .hero h1 { font-size: clamp(2.6rem, 17vw, 3.4rem); }
+  .preview { width: 68px; height: 68px; }
+}
+
+/* Respecte les encoches / barres système (iPhone) */
+@supports (padding: max(0px)) {
+  .footer { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+  .lightbox .close { top: max(12px, env(safe-area-inset-top)); }
+}
+
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="flourish">✦ &nbsp; Bienvenue &nbsp; ✦</div>
+    <h1 id="eventName">Audrey &amp; Yann</h1>
+    <div class="date" id="eventDate">Samedi 11 juillet 2026</div>
+    <div class="rule"></div>
+    <p class="subtitle" id="eventSubtitle">Partagez vos plus beaux souvenirs de ce jour</p>
+  </header>
+
+  <main class="container">
+    <section class="upload-wrap">
+      <div class="card">
+        <div id="dropzone" class="dropzone">
+          <div class="icon">📸</div>
+          <h3>Ajoutez vos photos & vidéos</h3>
+          <p>Appuyez ici pour choisir ou prendre une photo</p>
+          <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden />
+        </div>
+
+        <div id="previews" class="previews"></div>
+
+        <div class="progress" id="progress"><div class="bar" id="progressBar"></div></div>
+        <div class="notice" id="notice"></div>
+
+        <div class="center" style="margin-top:18px">
+          <button class="btn" id="sendBtn" disabled>Envoyer mes souvenirs</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="gallery-header">
+        <h2>La galerie</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="galleryState"></div>
+      <div class="masonry" id="gallery"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Fait avec ♥ pour ce beau jour · <a href="diaporama.html">Mode diaporama</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="lbClose" aria-label="Fermer">✕</button>
+    <button class="nav prev" id="lbPrev" aria-label="Précédent">‹</button>
+    <button class="nav next" id="lbNext" aria-label="Suivant">›</button>
+    <div class="content" id="lbContent"></div>
+  </div>
+
+  <script>
+// Configuration du site (version en ligne, 100 % statique).
+// Ces valeurs ne sont PAS secrètes : elles peuvent apparaître dans le code
+// public du site sans aucun risque.
+window.MARIAGE_CONFIG = {
+  // Ton identifiant Cloudinary (« Cloud name »).
+  cloudName: 'pm1xenha',
+
+  // Nom du « preset d'envoi non signé » à créer dans Cloudinary
+  // (Settings → Upload → Add upload preset → Signing Mode: Unsigned).
+  uploadPreset: 'mariage_unsigned',
+
+  // Étiquette (tag) appliquée à tous les médias du mariage ;
+  // sert à retrouver les photos/vidéos pour la galerie.
+  tag: 'mariage',
+
+  // Textes affichés sur le site.
+  eventName: 'Audrey & Yann',
+  eventDate: 'Samedi 11 juillet 2026',
+  eventSubtitle: 'Partagez vos plus beaux souvenirs de ce jour',
+};
+
+</script>
+  <script>
+// Petit utilitaire Cloudinary partagé par la galerie, le diaporama et l'upload.
+// Tout se passe côté navigateur : aucun serveur à héberger.
+
+const CL = window.MARIAGE_CONFIG;
+
+const Cloudinary = {
+  // Envoie un fichier (photo ou vidéo) vers Cloudinary via un preset non signé.
+  // onProgress(percent) est appelé pendant le transfert.
+  upload(file, onProgress) {
+    return new Promise((resolve, reject) => {
+      const form = new FormData();
+      form.append('file', file);
+      form.append('upload_preset', CL.uploadPreset);
+      form.append('tags', CL.tag);
+
+      const xhr = new XMLHttpRequest();
+      // resource_type "auto" gère aussi bien les images que les vidéos.
+      xhr.open('POST', `https://api.cloudinary.com/v1_1/${CL.cloudName}/auto/upload`);
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total);
+      };
+      xhr.onload = () => {
+        let data = {};
+        try { data = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+        else reject(new Error(data?.error?.message || "Échec de l'envoi."));
+      };
+      xhr.onerror = () => reject(new Error('Connexion interrompue.'));
+      xhr.send(form);
+    });
+  },
+
+  // Récupère la liste des médias étiquetés, images + vidéos confondues,
+  // triés du plus récent au plus ancien.
+  async list() {
+    const base = `https://res.cloudinary.com/${CL.cloudName}`;
+    const bust = `?_=${Math.floor(Date.now() / 15000)}`; // contourne le cache (~15 s)
+
+    async function fetchType(type) {
+      try {
+        const res = await fetch(`${base}/${type}/list/${CL.tag}.json${bust}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.resources || []).map((r) => ({
+          type: type === 'video' ? 'video' : 'image',
+          publicId: r.public_id,
+          format: r.format,
+          version: r.version,
+          createdAt: r.created_at ? Date.parse(r.created_at) : 0,
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    const [images, videos] = await Promise.all([fetchType('image'), fetchType('video')]);
+    return [...images, ...videos].sort((a, b) => b.createdAt - a.createdAt);
+  },
+
+  // URL d'affichage plein format.
+  url(m) {
+    const kind = m.type === 'video' ? 'video' : 'image';
+    return `https://res.cloudinary.com/${CL.cloudName}/${kind}/upload/v${m.version}/${m.publicId}.${m.format}`;
+  },
+
+  // URL d'une vignette optimisée (photo : recadrée ; vidéo : image extraite).
+  thumb(m, width = 500) {
+    const cn = CL.cloudName;
+    if (m.type === 'video') {
+      // Génère une image (jpg) à partir de la vidéo pour la vignette.
+      return `https://res.cloudinary.com/${cn}/video/upload/c_fill,w_${width},q_auto/v${m.version}/${m.publicId}.jpg`;
+    }
+    return `https://res.cloudinary.com/${cn}/image/upload/c_limit,w_${width},q_auto,f_auto/v${m.version}/${m.publicId}.${m.format}`;
+  },
+};
+
+</script>
+  <script>
+// Page invité (version en ligne) : envoi vers Cloudinary, galerie, lightbox.
+
+const $ = (sel) => document.querySelector(sel);
+const cfg = window.MARIAGE_CONFIG;
+
+let selected = [];      // { file, url, type }
+let mediaList = [];
+let lightboxIndex = -1;
+
+// --- Textes de l'événement ---
+$('#eventName').textContent = cfg.eventName;
+document.title = cfg.eventName + ' — galerie du mariage';
+if (cfg.eventDate) $('#eventDate').textContent = cfg.eventDate;
+$('#eventSubtitle').textContent = cfg.eventSubtitle;
+
+// --- Sélection de fichiers ---
+const dropzone = $('#dropzone');
+const fileInput = $('#fileInput');
+
+dropzone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => addFiles(fileInput.files));
+
+['dragenter', 'dragover'].forEach((ev) =>
+  dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('drag'); })
+);
+['dragleave', 'drop'].forEach((ev) =>
+  dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('drag'); })
+);
+dropzone.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
+
+function addFiles(fileArr) {
+  for (const file of Array.from(fileArr)) {
+    if (!/^(image|video)\//.test(file.type)) continue;
+    selected.push({
+      file,
+      url: URL.createObjectURL(file),
+      type: /^video\//.test(file.type) ? 'video' : 'image',
+    });
+  }
+  fileInput.value = '';
+  renderPreviews();
+}
+
+function renderPreviews() {
+  const box = $('#previews');
+  box.innerHTML = '';
+  selected.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'preview';
+    const media = item.type === 'video'
+      ? `<video src="${item.url}" muted></video><span class="badge">▶ vidéo</span>`
+      : `<img src="${item.url}" alt="" />`;
+    el.innerHTML = `${media}<button class="remove" data-i="${i}" aria-label="Retirer">✕</button>`;
+    box.appendChild(el);
+  });
+  box.querySelectorAll('.remove').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.i);
+      URL.revokeObjectURL(selected[i].url);
+      selected.splice(i, 1);
+      renderPreviews();
+    })
+  );
+  $('#sendBtn').disabled = selected.length === 0;
+}
+
+// --- Envoi vers Cloudinary ---
+$('#sendBtn').addEventListener('click', sendFiles);
+
+async function sendFiles() {
+  if (selected.length === 0) return;
+  const btn = $('#sendBtn');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+  const progress = $('#progress');
+  const bar = $('#progressBar');
+  progress.style.display = 'block';
+  hideNotice();
+
+  const total = selected.length;
+  let done = 0;
+  let failed = 0;
+
+  for (const item of selected) {
+    try {
+      await Cloudinary.upload(item.file, (p) => {
+        const overall = (done + p) / total;
+        bar.style.width = Math.round(overall * 100) + '%';
+      });
+    } catch (e) {
+      failed++;
+    }
+    done++;
+    bar.style.width = Math.round((done / total) * 100) + '%';
+  }
+
+  progress.style.display = 'none';
+  bar.style.width = '0';
+  btn.textContent = 'Envoyer mes souvenirs';
+
+  selected.forEach((s) => URL.revokeObjectURL(s.url));
+  selected = [];
+  renderPreviews();
+
+  if (failed === 0) {
+    showNotice('Merci pour vos souvenirs ! Ils apparaissent dans la galerie. 💛', 'ok');
+  } else if (failed < total) {
+    showNotice(`${total - failed} envoyé(s), ${failed} en échec. Réessayez pour les autres.`, 'err');
+  } else {
+    btn.disabled = false;
+    showNotice("L'envoi a échoué. Vérifiez votre connexion et réessayez.", 'err');
+  }
+  // Laisse à Cloudinary le temps d'indexer, puis rafraîchit.
+  setTimeout(loadGallery, 2500);
+}
+
+function showNotice(msg, kind) {
+  const n = $('#notice');
+  n.textContent = msg;
+  n.className = 'notice ' + (kind === 'ok' ? 'ok' : 'err');
+  if (kind === 'ok') setTimeout(hideNotice, 6000);
+}
+function hideNotice() { $('#notice').className = 'notice'; }
+
+// --- Galerie ---
+async function loadGallery() {
+  const state = $('#galleryState');
+  if (mediaList.length === 0) state.innerHTML = '<div class="spinner"></div>';
+  mediaList = await Cloudinary.list();
+  state.innerHTML = '';
+  const gallery = $('#gallery');
+  gallery.innerHTML = '';
+
+  if (mediaList.length === 0) {
+    state.innerHTML = `<div class="empty"><div class="icon">🕊️</div>
+      <p>Aucun souvenir pour l'instant.<br>Soyez le premier à partager une photo !</p></div>`;
+    $('#count').textContent = '';
+    return;
+  }
+
+  $('#count').textContent =
+    `${mediaList.length} souvenir${mediaList.length > 1 ? 's' : ''} partagé${mediaList.length > 1 ? 's' : ''}`;
+
+  mediaList.forEach((m, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.innerHTML = m.type === 'video'
+      ? `<img src="${Cloudinary.thumb(m)}" loading="lazy" alt="Vidéo" /><span class="play">▶</span>`
+      : `<img src="${Cloudinary.thumb(m)}" loading="lazy" alt="Souvenir" />`;
+    tile.addEventListener('click', () => openLightbox(i));
+    gallery.appendChild(tile);
+  });
+}
+
+// --- Lightbox ---
+function openLightbox(i) {
+  lightboxIndex = i;
+  const m = mediaList[i];
+  $('#lbContent').innerHTML = m.type === 'video'
+    ? `<video src="${Cloudinary.url(m)}" controls autoplay playsinline></video>`
+    : `<img src="${Cloudinary.url(m)}" alt="" />`;
+  $('#lightbox').classList.add('open');
+}
+function closeLightbox() {
+  $('#lightbox').classList.remove('open');
+  $('#lbContent').innerHTML = '';
+  lightboxIndex = -1;
+}
+function step(dir) {
+  if (lightboxIndex < 0 || mediaList.length === 0) return;
+  const n = mediaList.length;
+  openLightbox((lightboxIndex + dir + n) % n);
+}
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lbPrev').addEventListener('click', () => step(-1));
+$('#lbNext').addEventListener('click', () => step(1));
+$('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
+
+// Navigation par glissement (swipe) sur mobile.
+let touchStartX = 0, touchStartY = 0;
+const lb = $('#lightbox');
+lb.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+lb.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) closeLightbox();
+}, { passive: true });
+
+document.addEventListener('keydown', (e) => {
+  if (!$('#lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+// --- Init ---
+loadGallery();
+setInterval(loadGallery, 20000); // voit les envois des autres invités
+
+</script>
+</body>
+</html>
