@@ -279,31 +279,34 @@ a { color: var(--accent-deep); }
 }
 .dog-inner {
   display: inline-block;
+  transform-origin: bottom center;
+  animation: dog-bob 0.42s ease-in-out 11;   /* rebond de trot */
+}
+.dog-face {
+  display: inline-block;
   font-size: 46px;
   line-height: 1;
-  transform: scaleX(-1);               /* regarde vers la droite (sens de la marche) */
-  transform-origin: bottom center;
-  animation: dog-bob 0.42s ease-in-out 11;
-  filter: drop-shadow(0 6px 8px rgba(60, 70, 50, 0.25));
+  transform: scaleX(-1);                      /* emoji : regarde vers la droite */
+  filter: drop-shadow(0 6px 9px rgba(60, 70, 50, 0.3));
 }
-.dog-inner img {
-  height: 62px;
+.dog-face img {
+  height: 72px;
   width: auto;
   display: block;
 }
 /* Traversée : de la gauche hors écran jusqu'au coin bas-droit */
 @keyframes dog-run {
-  from { transform: translateX(-90px); }
-  to   { transform: translateX(calc(100vw - 78px)); }
+  from { transform: translateX(-100px); }
+  to   { transform: translateX(calc(100vw - 88px)); }
 }
-/* Petit rebond de trot, qui s'arrête à plat une fois arrivé */
+/* Petit rebond de trot (vertical uniquement), s'arrête à plat à l'arrivée */
 @keyframes dog-bob {
-  0%, 100% { transform: scaleX(-1) translateY(0); }
-  50%      { transform: scaleX(-1) translateY(-10px); }
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-11px); }
 }
 /* Respecte les préférences d'accessibilité */
 @media (prefers-reduced-motion: reduce) {
-  #dog { animation: none; transform: translateX(calc(100vw - 78px)); }
+  #dog { animation: none; transform: translateX(calc(100vw - 88px)); }
   .dog-inner { animation: none; }
 }
 

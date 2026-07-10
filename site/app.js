@@ -15,13 +15,13 @@ $('#eventSubtitle').textContent = cfg.eventSubtitle;
 
 // Chien des mariés : photo détourée si fournie, sinon emoji.
 (function setupDog() {
-  const inner = document.querySelector('#dog .dog-inner');
-  if (!inner) return;
+  const face = document.querySelector('#dog .dog-face');
+  if (!face) return;
   if (cfg.dogImage) {
-    inner.innerHTML = `<img src="${cfg.dogImage}" alt="" />`;
-    inner.style.transform = 'none'; // la photo est déjà orientée correctement
+    face.innerHTML = `<img src="${cfg.dogImage}" alt="" />`;
+    face.style.transform = 'none'; // la photo est déjà orientée vers la droite
   } else if (cfg.dogEmoji) {
-    inner.textContent = cfg.dogEmoji;
+    face.textContent = cfg.dogEmoji;
   }
 })();
 
