@@ -212,6 +212,26 @@ $('#lbClose').addEventListener('click', closeLightbox);
 $('#lbPrev').addEventListener('click', () => step(-1));
 $('#lbNext').addEventListener('click', () => step(1));
 $('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLightbox(); });
+
+// Navigation par glissement (swipe) sur mobile.
+let touchStartX = 0, touchStartY = 0;
+const lb = $('#lightbox');
+lb.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+}, { passive: true });
+lb.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  // Swipe horizontal net = photo précédente/suivante
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+    step(dx < 0 ? 1 : -1);
+  } else if (dy > 80 && Math.abs(dy) > Math.abs(dx)) {
+    // Glissement vers le bas = fermer
+    closeLightbox();
+  }
+}, { passive: true });
+
 document.addEventListener('keydown', (e) => {
   if (!$('#lightbox').classList.contains('open')) return;
   if (e.key === 'Escape') closeLightbox();
