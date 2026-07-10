@@ -85,8 +85,6 @@ function sendFiles() {
   if (selected.length === 0) return;
   const form = new FormData();
   selected.forEach((item) => form.append('files', item.file));
-  form.append('author', $('#author').value);
-  form.append('message', $('#message').value);
 
   const btn = $('#sendBtn');
   btn.disabled = true;
@@ -111,8 +109,6 @@ function sendFiles() {
       selected.forEach((s) => URL.revokeObjectURL(s.url));
       selected = [];
       renderPreviews();
-      $('#author').value = '';
-      $('#message').value = '';
       showNotice(
         data.pending
           ? 'Merci ! Vos médias seront visibles après validation. 💛'
