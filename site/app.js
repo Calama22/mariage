@@ -13,6 +13,18 @@ document.title = cfg.eventName + ' — galerie du mariage';
 if (cfg.eventDate) $('#eventDate').textContent = cfg.eventDate;
 $('#eventSubtitle').textContent = cfg.eventSubtitle;
 
+// Chien des mariés : photo détourée si fournie, sinon emoji.
+(function setupDog() {
+  const inner = document.querySelector('#dog .dog-inner');
+  if (!inner) return;
+  if (cfg.dogImage) {
+    inner.innerHTML = `<img src="${cfg.dogImage}" alt="" />`;
+    inner.style.transform = 'none'; // la photo est déjà orientée correctement
+  } else if (cfg.dogEmoji) {
+    inner.textContent = cfg.dogEmoji;
+  }
+})();
+
 // --- Sélection de fichiers ---
 const dropzone = $('#dropzone');
 const fileInput = $('#fileInput');

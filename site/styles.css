@@ -267,6 +267,46 @@ a { color: var(--accent-deep); }
 }
 .footer a { color: var(--ink-soft); }
 
+/* ---------- Animation du chien ---------- */
+#dog {
+  position: fixed;
+  left: 0;
+  bottom: 14px;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform;
+  animation: dog-run 5s cubic-bezier(0.3, 0, 0.5, 1) forwards;
+}
+.dog-inner {
+  display: inline-block;
+  font-size: 46px;
+  line-height: 1;
+  transform: scaleX(-1);               /* regarde vers la droite (sens de la marche) */
+  transform-origin: bottom center;
+  animation: dog-bob 0.42s ease-in-out 11;
+  filter: drop-shadow(0 6px 8px rgba(60, 70, 50, 0.25));
+}
+.dog-inner img {
+  height: 62px;
+  width: auto;
+  display: block;
+}
+/* Traversée : de la gauche hors écran jusqu'au coin bas-droit */
+@keyframes dog-run {
+  from { transform: translateX(-90px); }
+  to   { transform: translateX(calc(100vw - 78px)); }
+}
+/* Petit rebond de trot, qui s'arrête à plat une fois arrivé */
+@keyframes dog-bob {
+  0%, 100% { transform: scaleX(-1) translateY(0); }
+  50%      { transform: scaleX(-1) translateY(-10px); }
+}
+/* Respecte les préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  #dog { animation: none; transform: translateX(calc(100vw - 78px)); }
+  .dog-inner { animation: none; }
+}
+
 /* ---------- Utilitaires ---------- */
 .center { text-align: center; }
 .hidden { display: none !important; }
