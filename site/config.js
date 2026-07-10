@@ -1,0 +1,20 @@
+// Configuration du site (version en ligne, 100 % statique).
+// Ces valeurs ne sont PAS secrètes : elles peuvent apparaître dans le code
+// public du site sans aucun risque.
+window.MARIAGE_CONFIG = {
+  // Ton identifiant Cloudinary (« Cloud name »).
+  cloudName: 'pm1xenha',
+
+  // Nom du « preset d'envoi non signé » à créer dans Cloudinary
+  // (Settings → Upload → Add upload preset → Signing Mode: Unsigned).
+  uploadPreset: 'mariage_unsigned',
+
+  // Étiquette (tag) appliquée à tous les médias du mariage ;
+  // sert à retrouver les photos/vidéos pour la galerie.
+  tag: 'mariage',
+
+  // Textes affichés sur le site.
+  eventName: 'Audrey & Yann',
+  eventDate: 'Samedi 11 juillet 2026',
+  eventSubtitle: 'Partagez vos plus beaux souvenirs de ce jour',
+};

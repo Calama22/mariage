@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Galerie du mariage</title>
+  <meta name="description" content="Partagez vos photos et vidéos du mariage" />
+  <meta name="theme-color" content="#f4f2ea" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Audrey & Yann" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="flourish">✦ &nbsp; Bienvenue &nbsp; ✦</div>
+    <h1 id="eventName">Audrey &amp; Yann</h1>
+    <div class="date" id="eventDate">Samedi 11 juillet 2026</div>
+    <div class="rule"></div>
+    <p class="subtitle" id="eventSubtitle">Partagez vos plus beaux souvenirs de ce jour</p>
+  </header>
+
+  <main class="container">
+    <section class="upload-wrap">
+      <div class="card">
+        <div id="dropzone" class="dropzone">
+          <div class="icon">📸</div>
+          <h3>Ajoutez vos photos & vidéos</h3>
+          <p>Appuyez ici pour choisir ou prendre une photo</p>
+          <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden />
+        </div>
+
+        <div id="previews" class="previews"></div>
+
+        <div class="progress" id="progress"><div class="bar" id="progressBar"></div></div>
+        <div class="notice" id="notice"></div>
+
+        <div class="center" style="margin-top:18px">
+          <button class="btn" id="sendBtn" disabled>Envoyer mes souvenirs</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="gallery-header">
+        <h2>La galerie</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div id="galleryState"></div>
+      <div class="masonry" id="gallery"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Fait avec ♥ pour ce beau jour · <a href="/diaporama.html">Mode diaporama</a></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="lbClose" aria-label="Fermer">✕</button>
+    <button class="nav prev" id="lbPrev" aria-label="Précédent">‹</button>
+    <button class="nav next" id="lbNext" aria-label="Suivant">›</button>
+    <div class="content" id="lbContent"></div>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="/cloudinary.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

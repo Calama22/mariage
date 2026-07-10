@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diaporama — Galerie du mariage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #10130e; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 1.2s ease; }
+    .slide.active { opacity: 1; }
+    .slide img, .slide video { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 80px rgba(0,0,0,0.6); }
+    .bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(40px) brightness(0.35); opacity: 0; transition: opacity 1.2s ease; z-index: -1; }
+    .bg.active { opacity: 1; }
+    .overlay-msg { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #d8dfce; text-align: center; }
+    .overlay-msg .names { font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: #cdd8bb; }
+    .overlay-msg .small { opacity: 0.6; margin-top: 8px; }
+    .controls { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; opacity: 0; transition: opacity 0.3s ease; }
+    body:hover .controls { opacity: 1; }
+    .controls button { background: rgba(255,255,255,0.14); color: #fff; border: none; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem; }
+    .controls button:hover { background: rgba(255,255,255,0.28); }
+    .hint { position: fixed; top: 20px; left: 24px; color: rgba(255,255,255,0.4); font-size: 0.85rem; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="bg" id="bg"></div>
+    <div class="overlay-msg" id="overlay">
+      <div class="names" id="overlayNames">Audrey &amp; Yann</div>
+      <div class="small">Chargement du diaporama…</div>
+    </div>
+  </div>
+
+  <div class="hint">Espace : pause · ← → : naviguer · F : plein écran</div>
+  <div class="controls">
+    <button id="prevBtn" title="Précédent">‹</button>
+    <button id="playBtn" title="Lecture / pause">⏸</button>
+    <button id="nextBtn" title="Suivant">›</button>
+    <button id="fsBtn" title="Plein écran">⛶</button>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="/cloudinary.js"></script>
+  <script src="/diaporama.js"></script>
+</body>
+</html>
