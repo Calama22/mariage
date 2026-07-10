@@ -4,17 +4,18 @@
    ------------------------------------------------------------------------- */
 
 :root {
-  --bg: #faf7f4;
-  --bg-card: #ffffff;
-  --ink: #3a3a4a;
-  --ink-soft: #8a8497;
-  --line: #ece6e0;
-  --accent: #c9a15a;        /* or doux */
-  --accent-deep: #a9834a;
-  --rose: #d9a7a7;
-  --danger: #c0603f;
-  --shadow: 0 10px 40px rgba(80, 60, 40, 0.08);
+  --bg: #f4f2ea;            /* papier crème */
+  --bg-card: #fffefa;
+  --ink: #3b4636;           /* vert-anthracite */
+  --ink-soft: #7c8574;
+  --line: #dde3d4;          /* vert sauge très clair */
+  --accent: #7f9370;        /* eucalyptus */
+  --accent-deep: #5b6e4e;
+  --rose: #9aad86;          /* sauge (accents secondaires) */
+  --danger: #b25a45;
+  --shadow: 0 10px 40px rgba(60, 70, 50, 0.09);
   --radius: 18px;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
   --font-title: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
@@ -46,27 +47,46 @@ a { color: var(--accent-deep); }
 /* ---------- En-tête ---------- */
 .hero {
   text-align: center;
-  padding: 56px 20px 40px;
+  padding: 60px 20px 42px;
   background:
-    radial-gradient(1200px 300px at 50% -120px, #fff7ec 0%, transparent 70%),
+    radial-gradient(1200px 320px at 50% -140px, #eef2e5 0%, transparent 70%),
     var(--bg);
 }
 .hero .flourish {
-  color: var(--accent);
-  letter-spacing: 6px;
-  font-size: 14px;
+  color: var(--accent-deep);
+  letter-spacing: 5px;
+  font-size: 13px;
   text-transform: uppercase;
 }
 .hero h1 {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 11vw, 6rem);
+  color: var(--accent-deep);
+  margin: 4px 0 2px;
+  line-height: 1;
+}
+.hero .date {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  margin: 8px 0 4px;
-  line-height: 1.05;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  letter-spacing: 1px;
+  margin: 6px 0 4px;
+}
+/* Petit trait végétal sous la date */
+.hero .rule {
+  width: 90px; height: 1.5px; margin: 14px auto 12px;
+  background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+  position: relative;
+}
+.hero .rule::before {
+  content: '🌿'; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -55%); font-size: 15px;
+  background: var(--bg); padding: 0 8px;
 }
 .hero p.subtitle {
   color: var(--ink-soft);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   margin: 0;
 }
 

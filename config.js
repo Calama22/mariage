@@ -20,8 +20,9 @@ export const config = {
   adminPassword: process.env.ADMIN_PASSWORD || 'mariage2026',
 
   // Textes personnalisables affichés sur le site.
-  eventName: process.env.EVENT_NAME || 'Notre Mariage',
-  eventSubtitle: process.env.EVENT_SUBTITLE || 'Partagez vos plus beaux souvenirs',
+  eventName: process.env.EVENT_NAME || 'Audrey & Yann',
+  eventDate: process.env.EVENT_DATE || 'Samedi 11 juillet 2026',
+  eventSubtitle: process.env.EVENT_SUBTITLE || 'Partagez vos plus beaux souvenirs de ce jour',
 
   // Si true, les médias envoyés doivent être approuvés par l'admin avant
   // d'apparaître dans la galerie. Si false (défaut), ils sont visibles

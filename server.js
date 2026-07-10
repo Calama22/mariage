@@ -81,6 +81,7 @@ const upload = multer({
 app.get('/api/config', (req, res) => {
   res.json({
     eventName: config.eventName,
+    eventDate: config.eventDate,
     eventSubtitle: config.eventSubtitle,
     requireApproval: config.requireApproval,
     maxFileSize: config.maxFileSize,

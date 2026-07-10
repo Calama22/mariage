@@ -13,7 +13,8 @@ async function loadConfig() {
     const res = await fetch('/api/config');
     cfg = await res.json();
     $('#eventName').textContent = cfg.eventName;
-    document.title = cfg.eventName + ' — galerie';
+    document.title = cfg.eventName + ' — galerie du mariage';
+    if (cfg.eventDate) $('#eventDate').textContent = cfg.eventDate;
     $('#eventSubtitle').textContent = cfg.eventSubtitle;
   } catch { /* valeurs par défaut */ }
 }
