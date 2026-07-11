@@ -152,7 +152,7 @@ async function loadGallery() {
     const item = document.createElement('div');
     item.className = 'swipe-item';
     const media = m.type === 'video'
-      ? `<div class="swipe-media"><video src="${Cloudinary.url(m)}" controls playsinline preload="metadata"></video></div>`
+      ? `<div class="swipe-media"><video src="${Cloudinary.url(m)}" poster="${Cloudinary.thumb(m)}" controls playsinline preload="metadata"></video></div>`
       : `<div class="swipe-media"><img src="${Cloudinary.url(m)}" loading="lazy" alt="Souvenir" /></div>`;
     item.innerHTML = media +
       `<a class="swipe-dl" href="${Cloudinary.downloadUrl(m)}" download>⬇️ Enregistrer</a>`;

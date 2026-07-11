@@ -58,15 +58,23 @@ const Cloudinary = {
   },
 
   // URL d'affichage plein format.
+  // Les vidéos sont livrées en MP4/H.264 pour être lues par tous les
+  // navigateurs (les .mov / HEVC des iPhone ne se lisent pas nativement).
   url(m) {
-    const kind = m.type === 'video' ? 'video' : 'image';
-    return `https://res.cloudinary.com/${CL.cloudName}/${kind}/upload/v${m.version}/${m.publicId}.${m.format}`;
+    const cn = CL.cloudName;
+    if (m.type === 'video') {
+      return `https://res.cloudinary.com/${cn}/video/upload/vc_h264/v${m.version}/${m.publicId}.mp4`;
+    }
+    return `https://res.cloudinary.com/${cn}/image/upload/v${m.version}/${m.publicId}.${m.format}`;
   },
 
   // URL de téléchargement : force l'enregistrement du fichier (fl_attachment).
   downloadUrl(m) {
-    const kind = m.type === 'video' ? 'video' : 'image';
-    return `https://res.cloudinary.com/${CL.cloudName}/${kind}/upload/fl_attachment:souvenir-audrey-yann/v${m.version}/${m.publicId}.${m.format}`;
+    const cn = CL.cloudName;
+    if (m.type === 'video') {
+      return `https://res.cloudinary.com/${cn}/video/upload/fl_attachment:souvenir-audrey-yann,vc_h264/v${m.version}/${m.publicId}.mp4`;
+    }
+    return `https://res.cloudinary.com/${cn}/image/upload/fl_attachment:souvenir-audrey-yann/v${m.version}/${m.publicId}.${m.format}`;
   },
 
   // URL d'une vignette optimisée (photo : recadrée ; vidéo : image extraite).
